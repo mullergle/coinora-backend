@@ -1375,6 +1375,27 @@ pendingWithdrawals: withdrawals || 0
 });
 
 
+app.get("/admin/wallet", async (req, res) => {
+
+    const { data, error } = await supabase
+        .from("settings")
+        .select("btc_wallet")
+        .single();
+
+    if (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+
+    res.json({
+        success: true,
+        wallet: data.btc_wallet
+    });
+
+});
+
 
 
 /* ---------------- START SERVER ---------------- */
