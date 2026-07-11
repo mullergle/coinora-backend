@@ -1398,6 +1398,33 @@ app.get("/admin/wallet", async (req, res) => {
 
 });
 
+/* ---------------- UPDATE BTC WALLET ---------------- */
+
+app.put("/admin/wallet", async (req, res) => {
+
+    const { wallet } = req.body;
+
+    const { error } = await supabase
+        .from("settings")
+        .update({
+            btc_wallet: wallet
+        })
+        .eq("id", 1);
+
+    if (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+
+    res.json({
+        success: true,
+        message: "Wallet updated successfully."
+    });
+
+});
+
 
 
 /* ---------------- START SERVER ---------------- */
