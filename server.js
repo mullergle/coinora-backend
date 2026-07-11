@@ -1374,12 +1374,14 @@ pendingWithdrawals: withdrawals || 0
 
 });
 
+/* ---------------- GET BTC WALLET ---------------- */
 
 app.get("/admin/wallet", async (req, res) => {
 
     const { data, error } = await supabase
         .from("settings")
         .select("btc_wallet")
+        .eq("id", 1)
         .single();
 
     if (error) {
