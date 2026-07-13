@@ -1035,6 +1035,48 @@ app.get("/transactions/:userId", async (req, res) => {
 
 });
 
+/* ---------------- GET DEPOSIT RECEIPT ---------------- */
+
+app.get("/transaction/:id/receipt", async (req, res) => {
+
+    const transactionId = req.params.id;
+
+    const { data: transaction } = await supabase
+        .from("transactions")
+        .select("*")
+        .eq("id", transactionId)
+        .single();
+
+    if (!transaction) {
+        return res.json({
+            success: false,
+            message: "Transaction not found."
+        });
+    }
+
+    const { data: deposit } = await supabase
+        .from("deposits")
+        .select("receipt_url")
+        .eq("user_id", transaction.user_id)
+        .eq("amount", transaction.amount)
+        .limit(1)
+        .single();
+
+    if (!deposit) {
+        return res.json({
+            success: false,
+            message: "Receipt not found."
+        });
+    }
+
+    res.json({
+        success: true,
+        receipt: deposit.receipt_url
+    });
+
+});
+
+
 /* ---------------- APPROVE WITHDRAWAL ---------------- */
 
 app.put("/admin/withdrawals/:id/approve", async (req, res) => {
